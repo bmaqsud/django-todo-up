@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yangi vazifa qo‘shish</title>
+</head>
+<body>
+    <h1>➕ Vazifa qo‘shish</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Vazifa nomi" required>
+        <button type="submit">Qo‘shish</button>
+    </form>
+
+    <a href="/todo/">Orqaga</a>
+</body>
+</html>

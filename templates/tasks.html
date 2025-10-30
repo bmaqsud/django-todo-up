@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vazifalar ro‘yxati</title>
+</head>
+<body>
+    <h1>Vazifalar ro‘yxati</h1>
+    <a href="/tasks/add/">Yangi vazifa qo‘shish</a> |
+    <a href="/home/">Bosh sahifa</a>
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {% if task.completed %}
+                    <s>{{ task.task }}</s>
+                {% else %}
+                    {{ task.task }}
+                    <a href="/tasks/complete/{{ task.id }}/">✅ Bajarildi</a>
+                    <a href="/tasks/delete/{{ task.id }}/">🗑️ O‘chirish</a>
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Hozircha vazifa yo‘q.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
